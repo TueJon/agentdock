@@ -238,6 +238,7 @@ hygiene, stale files, hooks and Codex trust; `dock doctor` adds the environment.
 |---|---|
 | `--agent NAME` | Kind of agent (default `claude`). Decides about `--add-dir` (`claude`, `codex`, `agy`) and MCP composition (`claude`, `codex`) |
 | `--exec PATH` | The program to start, when that agent has another name or path |
+| `--cwd PATH` | Start in this directory, for example a git worktree, with the rules, attachments and hooks of the dock. Refused inside another registered dock that is not attached |
 | `--with ID` | Attach another dock (repeatable) |
 | `--with-mcp` | Add the MCP servers of the `attach: full` docks (section 14) |
 | `--unattended` | Nobody is watching: no time is recorded and hook providers get `"attended": false`. Rules, attachments and MCP servers stay |

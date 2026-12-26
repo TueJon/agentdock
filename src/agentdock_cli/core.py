@@ -163,12 +163,14 @@ def same_path(a: Path, b: Path) -> bool:
     return norm_key(a) == norm_key(b)
 
 
+def is_inside(path: Path, directory: Path) -> bool:
+    """`path` is `directory` or lies below it, symlinks resolved."""
+    inner, outer = norm_key(path), norm_key(directory)
+    return inner == outer or inner.startswith(outer.rstrip(os.sep) + os.sep)
+
+
 def is_nested(a: Path, b: Path) -> bool:
-    if same_path(a, b):
-        return False
-    na, nb = norm_key(a), norm_key(b)
-    sep = os.sep
-    return nb.startswith(na.rstrip(sep) + sep) or na.startswith(nb.rstrip(sep) + sep)
+    return not same_path(a, b) and (is_inside(a, b) or is_inside(b, a))
 
 
 def is_link(p: Path) -> bool:

@@ -202,3 +202,26 @@ class LaunchTest(DockTest):
         )
         self.assertEqual((r.returncode, r.stdout), (0, "11\n"), r.stderr)
         self.assertNotIn("AGENTDOCK_UNATTENDED", self.run_dock("run", "root", "--dry-run").stdout)
+
+    @unittest.skipIf(os.name == "nt", "exec-based launch is POSIX-only")
+    def test_cwd_starts_elsewhere_with_the_dock_but_not_in_a_foreign_one(self) -> None:
+        self._init_basic_tree()
+        self.run_dock("link", "corp", str(self.corp), "--attach", "full")
+        fake = self.base / "agent"
+        fake.write_text('#!/bin/sh\necho "$PWD|$(pwd -P)|$1"\n', encoding="utf-8")
+        fake.chmod(0o755)
+        place = self.base / "a worktree"
+        place.mkdir()
+        run = ("run", "root", "--agent", "other", "--exec", str(fake))
+        real = os.path.realpath(place)
+        r = self.run_dock(*run, "--cwd", str(place), "--", "hello")
+        self.assertEqual(r.stdout.strip(), f"{real}|{real}|hello")
+        self.assertEqual(self.session()["root"], "root")
+
+        inside = self.corp / "src"
+        inside.mkdir()
+        r = self.run_dock(*run, "--cwd", str(inside), "--dry-run")
+        self.assertEqual(r.returncode, 2)
+        self.assertIn("--with corp", r.stderr)
+        self.assertEqual(self.run_dock(*run, "--cwd", str(inside), "--with", "corp", "--dry-run").returncode, 0)
+        self.assertEqual(self.run_dock(*run, "--cwd", str(self.root / "docs"), "--dry-run").returncode, 2)  # missing

@@ -14,7 +14,15 @@ from pathlib import Path
 from typing import Any
 
 from agentdock_cli import mcp, state
-from agentdock_cli.core import dock_problem, load_manifest, load_registry, real_path, validate_attach_target
+from agentdock_cli.core import (
+    dock_path,
+    dock_problem,
+    is_inside,
+    load_manifest,
+    load_registry,
+    real_path,
+    validate_attach_target,
+)
 
 ADD_DIR_AGENTS = ("claude", "codex", "agy")
 MCP_AGENTS = ("claude", "codex")
@@ -29,6 +37,12 @@ def add_run_arguments(parser: argparse.ArgumentParser) -> None:
         default=None,
         metavar="PATH",
         help="Program to run for --agent, if it has another name or path",
+    )
+    parser.add_argument(
+        "--cwd",
+        default=None,
+        metavar="PATH",
+        help="Start in this directory instead, with the rules and tools of the dock",
     )
     parser.add_argument(
         "--with", dest="with_docks", action="append", default=[], metavar="ID", help="Attach another dock (repeatable)"
@@ -95,6 +109,15 @@ def cmd_run(argv: list[str]) -> int:
         if other_entry["attach"] == "full":
             full.append((other, other_path))
 
+    start_in = target
+    if args.cwd is not None:
+        start_in = real_path(args.cwd)
+        if not start_in.is_dir():
+            return _fail(f"--cwd is not a directory: {start_in}")
+        owner = next((i for i in reg["docks"] if (p := dock_path(reg, i)) and is_inside(start_in, p)), dock_id)
+        if owner != dock_id and owner not in attached:
+            return _fail(f"--cwd lies in dock '{owner}', which this session does not have (add --with {owner}).")
+
     sid = _session_id(dock_id)
     servers, server_roots = mcp.compose(full) if args.with_mcp else ({}, {})
     mcp_file = state.state_dir() / "mcp" / f"{sid}.json"
@@ -126,6 +149,7 @@ def cmd_run(argv: list[str]) -> int:
 
     env = os.environ.copy()
     env["AGENTDOCK_SESSION_ID"] = sid
+    env["PWD"] = str(start_in)
     _set_env(env, "AGENTDOCK_ATTACH", ",".join(attached))
     _set_env(env, "AGENTDOCK_ADD_DIRS", os.pathsep.join(str(path) for _id, path in full))
     _set_env(env, "AGENTDOCK_MCP_CONFIG", str(mcp_file) if servers else "")
@@ -135,7 +159,7 @@ def cmd_run(argv: list[str]) -> int:
     if args.dry_run:
         shown = ["AGENTDOCK_SESSION_ID", "AGENTDOCK_ATTACH"] + (["AGENTDOCK_UNATTENDED"] if args.unattended else [])
         prefix = "".join(f"{name}={shlex.quote(env[name])} " for name in shown if name in env)
-        print(f"cd {shlex.quote(str(target))} && {prefix}exec {' '.join(shlex.quote(a) for a in argv)}")
+        print(f"cd {shlex.quote(str(start_in))} && {prefix}exec {' '.join(shlex.quote(a) for a in argv)}")
         if servers:
             print(f"# mcp-config {mcp_file}: {json.dumps({'mcpServers': servers})}")
         return 0
@@ -162,7 +186,7 @@ def cmd_run(argv: list[str]) -> int:
     except OSError as exc:
         sys.stderr.write(f"agentdock: session state not written: {exc}\n")
     if os.name == "nt":
-        return subprocess.run(argv, cwd=str(target), env=env, shell=False, check=False).returncode
-    os.chdir(target)
+        return subprocess.run(argv, cwd=str(start_in), env=env, shell=False, check=False).returncode
+    os.chdir(start_in)
     os.execvpe(argv[0], argv, env)
     return 0

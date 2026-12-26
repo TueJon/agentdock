@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.0 — 2026-12-26
+
+- `dock run --cwd PATH`: start the agent in another directory, for example a git worktree, with everything the dock gives it. Refused inside another registered dock that is not attached.
+
 ## 0.5.0 — 2026-12-26
 
 The first public release.
