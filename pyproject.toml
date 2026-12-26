@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentdock-cli"
+dynamic = ["version"]
+description = "Portable workspaces for AI coding agents: one agent, many docks, clear borders."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Jonas Tüchler" }]
+requires-python = ">=3.9"
+dependencies = []
+keywords = ["ai-agents", "agents-md", "claude-code", "codex", "antigravity", "mcp", "skills", "workspace", "cli"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Operating System :: MacOS",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Software Development",
+]
+
+[project.urls]
+Homepage = "https://github.com/TueJon/agentdock"
+Changelog = "https://github.com/TueJon/agentdock/blob/main/CHANGELOG.md"
+Issues = "https://github.com/TueJon/agentdock/issues"
+
+[project.scripts]
+dock = "agentdock_cli.entry:main"
+agentdock = "agentdock_cli.entry:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.dynamic]
+version = { attr = "agentdock_cli.__version__" }
+
+[tool.ruff]
+line-length = 120
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"] # long help texts and messages stay on one line

@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/TueJon/agentdock/main/schemas/session.schema.json",
+  "title": "agentdock per-session state (<state>/sessions/<session_id>.json)",
+  "description": "Ephemeral, machine-local focus state of one agent session. Pruned after 7 days.",
+  "type": "object",
+  "required": [
+    "version",
+    "root",
+    "active",
+    "attached",
+    "scopes",
+    "generation",
+    "updated_at"
+  ],
+  "properties": {
+    "version": {
+      "type": "integer",
+      "const": 1
+    },
+    "root": {
+      "type": "string",
+      "description": "Dock id the session started in ('' outside any dock)."
+    },
+    "active": {
+      "type": "string",
+      "description": "Dock id that currently has focus (root or an attach=full dock)."
+    },
+    "attached": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[a-z][a-z0-9_-]{0,31}$"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "enum": [
+          "read",
+          "full"
+        ]
+      }
+    },
+    "scopes": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[a-z][a-z0-9_-]{0,31}$"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9._/-]{0,63}$"
+      },
+      "description": "Explicit time-tracking project per dock."
+    },
+    "generation": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Incremented on every write."
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "additionalProperties": true
+}

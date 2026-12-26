@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 420" role="img" aria-label="agentdock: one agent, many workspaces, clear borders">
+  <defs>
+    <linearGradient id="sea" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1526"/><stop offset="1" stop-color="#0f2a43"/></linearGradient>
+    <linearGradient id="hull" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffb454"/><stop offset="1" stop-color="#ff8a3d"/></linearGradient>
+    <radialGradient id="glow"><stop offset="0" stop-color="#ffb454" stop-opacity=".30"/><stop offset="1" stop-color="#ffb454" stop-opacity="0"/></radialGradient>
+    <clipPath id="card"><rect width="1280" height="420" rx="18"/></clipPath>
+  </defs>
+  <g clip-path="url(#card)">
+    <rect width="1280" height="420" fill="url(#sea)"/>
+    <g fill="none" stroke="#7fb4d9" stroke-opacity=".13" stroke-width="2" stroke-linecap="round">
+      <path d="M60 352q14-9 28 0t28 0 28 0 28 0"/><path d="M250 384q14-9 28 0t28 0 28 0"/><path d="M430 60q14-9 28 0t28 0 28 0"/>
+      <path d="M545 372q14-9 28 0t28 0"/><path d="M640 46q14-9 28 0t28 0"/><path d="M80 48q14-9 28 0t28 0 28 0"/>
+    </g>
+
+    <g font-family="ui-sans-serif,-apple-system,'Segoe UI',Inter,Helvetica,Arial,sans-serif">
+      <text x="72" y="196" font-size="86" font-weight="750" letter-spacing="-3" fill="#f3f8fc">agent<tspan fill="#ffb454">dock</tspan></text>
+      <text x="76" y="250" font-size="27" fill="#b7cee0">One agent. Many workspaces. Clear borders.</text>
+    </g>
+
+    <!-- quay -->
+    <rect x="1196" y="0" width="84" height="420" fill="#2b3f55"/><rect x="1190" y="0" width="6" height="420" fill="#4a637c"/>
+    <!-- piers -->
+    <g>
+      <g fill="#8a6f52"><rect x="890" y="78" width="302" height="42" rx="3"/><rect x="890" y="202" width="302" height="42" rx="3"/><rect x="890" y="326" width="302" height="42" rx="3"/></g>
+      <g stroke="#6d563e" stroke-width="2"><path d="M930 78v42M970 78v42M1010 78v42M1050 78v42M1090 78v42M1130 78v42M1170 78v42M930 202v42M970 202v42M1010 202v42M1050 202v42M1090 202v42M1130 202v42M1170 202v42M930 326v42M970 326v42M1010 326v42M1050 326v42M1090 326v42M1130 326v42M1170 326v42"/></g>
+      <g fill="#d9c3a3"><circle cx="898" cy="78" r="6"/><circle cx="898" cy="120" r="6"/><circle cx="898" cy="202" r="6"/><circle cx="898" cy="244" r="6"/><circle cx="898" cy="326" r="6"/><circle cx="898" cy="368" r="6"/></g>
+    </g>
+    <g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="21" font-weight="600" text-anchor="middle">
+      <g fill="#0b1526"><rect x="976" y="83" width="140" height="32" rx="6"/><rect x="976" y="207" width="140" height="32" rx="6"/><rect x="976" y="331" width="140" height="32" rx="6"/></g>
+      <text x="1046" y="106" fill="#dcebf6">personal</text><text x="1046" y="230" fill="#ffb454">work</text><text x="1046" y="354" fill="#8fa6b8">client</text>
+    </g>
+
+    <!-- closed harbour: boom across the client pier -->
+    <g><path d="M868 300v94" stroke="#e5534b" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 13"/>
+      <g transform="translate(838 347)"><rect x="-13" y="-6" width="26" height="21" rx="4" fill="#e5534b"/><path d="M-7-6v-6a7 7 0 0 1 14 0v6" fill="none" stroke="#e5534b" stroke-width="4"/></g></g>
+
+    <!-- course from personal to work -->
+    <path d="M866 99C770 99 735 122 735 160S752 208 772 216" fill="none" stroke="#ffb454" stroke-width="3" stroke-dasharray="3 11" stroke-linecap="round"/>
+    <circle cx="866" cy="99" r="6" fill="none" stroke="#ffb454" stroke-width="3"/>
+    <circle cx="828" cy="223" r="82" fill="url(#glow)"/>
+    <!-- the agent -->
+    <g transform="translate(828 223)">
+      <path d="M52 0C44-20 18-25-14-25h-26q-8 0-8 8v34q0 8 8 8h26C18 25 44 20 52 0z" fill="url(#hull)"/>
+      <rect x="-34" y="-14" width="42" height="28" rx="7" fill="#0b1526"/>
+      <path d="M-25-5l7 5-7 5M-13 6h11" fill="none" stroke="#ffb454" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+</svg>

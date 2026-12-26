@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/TueJon/agentdock/main/schemas/time-event.schema.json",
+  "title": "agentdock.time.v1 event (one JSON object per ledger line / sink stdin line)",
+  "type": "object",
+  "required": [
+    "v",
+    "ts",
+    "recorded_at",
+    "event_id",
+    "dock",
+    "root_dock",
+    "session_id",
+    "actor",
+    "host",
+    "source",
+    "activity",
+    "scope",
+    "scope_explicit",
+    "path"
+  ],
+  "properties": {
+    "v": {
+      "type": "integer",
+      "const": 1
+    },
+    "ts": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Event time with UTC offset."
+    },
+    "recorded_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "UTC write time."
+    },
+    "event_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Unique id; consumers de-duplicate on it."
+    },
+    "dock": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_-]{0,31}$"
+    },
+    "root_dock": {
+      "type": "string"
+    },
+    "session_id": {
+      "type": "string"
+    },
+    "actor": {
+      "type": "string"
+    },
+    "host": {
+      "type": "string"
+    },
+    "source": {
+      "type": "string",
+      "description": "hook:<harness>:<Event>, DockLeave, DockEnter or manual."
+    },
+    "activity": {
+      "type": "string",
+      "enum": [
+        "human",
+        "agent"
+      ]
+    },
+    "scope": {
+      "type": "string",
+      "description": "Project within the dock; the dock id when not set explicitly."
+    },
+    "scope_explicit": {
+      "type": "boolean"
+    },
+    "path": {
+      "type": "string",
+      "maxLength": 200,
+      "description": "Dock-relative POSIX path of the touched file or ''. Never prompt text, commands or secrets."
+    },
+    "minutes": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Only for source=manual."
+    }
+  },
+  "additionalProperties": true
+}

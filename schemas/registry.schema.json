@@ -1,0 +1,151 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/TueJon/agentdock/main/schemas/registry.schema.json",
+  "title": "agentdock machine-local registry (registry.json)",
+  "type": "object",
+  "required": [
+    "version",
+    "docks"
+  ],
+  "properties": {
+    "version": {
+      "type": "integer",
+      "const": 1
+    },
+    "view": {
+      "type": "string",
+      "enum": [
+        "auto",
+        "symlink",
+        "none"
+      ],
+      "default": "auto"
+    },
+    "docks": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "path"
+        ],
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "parent": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,31}$"
+          },
+          "inherit": {
+            "type": "string",
+            "enum": [
+              "none",
+              "rules"
+            ],
+            "description": "Local half of the consent: 'rules' lets this dock receive its parent's INHERIT.md if its manifest asks for it. Absent means not agreed."
+          },
+          "attach": {
+            "type": "string",
+            "enum": [
+              "none",
+              "read",
+              "full"
+            ],
+            "description": "Whether sessions of other docks may attach this one: not at all, for reference, or to work in it."
+          },
+          "view": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "symlink",
+              "none"
+            ]
+          },
+          "launch": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "description": "Locally consented launch argv; '{agent}' is replaced by the chosen agent."
+          },
+          "context_cmd": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "description": "Locally consented command whose stdout is shown on attach=full (cwd = dock root)."
+          },
+          "hook_provider": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "description": "Locally consented hook provider argv run by `dock hook` (cwd = dock root, JSON on stdin, {decision, reason, context} on stdout)."
+          },
+          "time_sink": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "description": "Locally consented argv receiving each agentdock.time.v1 event of this dock as one JSON line on stdin (cwd = dock root)."
+          },
+          "expose_skills": {
+            "description": "Skills of this dock offered to its parent as generated stub skills.",
+            "oneOf": [
+              {
+                "const": "all"
+              },
+              {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$"
+                }
+              }
+            ]
+          },
+          "hook_timeout": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 120,
+            "description": "Locally consented timeout in seconds for this dock's hook provider and context command (default 8)."
+          },
+          "context_bytes": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 16384,
+            "description": "Locally consented context cap in bytes for this dock's hook provider and context command (default 3072)."
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "managed_links": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_-]{0,31}$"
+        }
+      },
+      "description": "Generated docks/ symlinks per parent path (ownership tracking)."
+    },
+    "managed_skills": {
+      "type": "object",
+      "description": "Generated stub skill directories per parent path (dock-relative POSIX paths).",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "additionalProperties": true
+}
